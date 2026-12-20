@@ -35,6 +35,14 @@ pipeline {
             }
         }
 
+        // New stage: Archive generated JAR
+        stage('Archive JAR') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar',
+                                 fingerprint: true
+            }
+        }
+
     }
 
     post {
